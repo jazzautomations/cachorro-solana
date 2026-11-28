@@ -37,7 +37,7 @@ const items = [
   {
     n: '05',
     title: 'OFFENSIVE COMPUTATION, DEFENSIVE BOUNDARY',
-    body: 'Exploit attempts run only on local validators or forks. Mainnet is never attacked. Target repositories are untrusted input: the AI stage runs in a reduced-privilege sandbox with secrets hidden. Findings stay sealed until ownership is proven.',
+    body: 'Exploit attempts run only on local validators or forks. Mainnet is never attacked. Target repositories are untrusted input: the AI stage already runs as nobody inside a mount namespace with host secrets hidden. The next hardening layer is a full run capsule: read-only target input, writable run dir only, cgroup CPU/memory/pid limits, egress filtering, output redaction, and a one-command kill switch.',
     href: '/disclosure',
     cta: 'read the safety model',
   },

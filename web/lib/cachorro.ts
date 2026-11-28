@@ -141,6 +141,14 @@ export function readStatus(id: string): JobStatus | null {
   }
 }
 
+function redactSecrets(text: string): string {
+  return text
+    .replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g, '[REDACTED PRIVATE KEY]')
+    .replace(/\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{20,})\b/g, '[REDACTED TOKEN]')
+    .replace(/\b(Bearer\s+)[A-Za-z0-9._~+/=-]{20,}/gi, '$1[REDACTED]')
+    .replace(/\b([A-Z0-9_]*(?:API_KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*\s*[=:]\s*)[^\s'"]+/gi, '$1[REDACTED]')
+}
+
 /** events.jsonl appended by scripts/emit-event.sh — the live "pack thinking" feed. */
 function parseEvents(file: string): ScanReport['events'] | undefined {
   try {
@@ -149,7 +157,7 @@ function parseEvents(file: string): ScanReport['events'] | undefined {
       if (!line.trim()) continue
       try {
         const e = JSON.parse(line)
-        if (e && typeof e.ts === 'number' && typeof e.text === 'string') out.push(e)
+        if (e && typeof e.ts === 'number' && typeof e.text === 'string') out.push({ ...e, text: redactSecrets(e.text) })
       } catch { /* partial last line while writer is mid-append — skip */ }
     }
     return out.length ? out : undefined
@@ -263,8 +271,8 @@ export function readReport(id: string, opts: { unmasked?: boolean } = {}): ScanR
     sections: parseLints(path.join(staticDir, 'grep_lints.txt'), repoPrefix),
     zkModules: parseZk(path.join(staticDir, 'zk_surface.txt'), repoPrefix),
     onchain: parseOnchain(path.join(dir, 'onchain', 'program_account.json')),
-    fetchLog: tail(path.join(dir, 'fetch.log'))?.map(mask),
-    staticLog: tail(path.join(dir, 'static.log'))?.map(mask),
+    fetchLog: tail(path.join(dir, 'fetch.log'))?.map((l) => mask(redactSecrets(l))),
+    staticLog: tail(path.join(dir, 'static.log'))?.map((l) => mask(redactSecrets(l))),
     events,
     findings,
     survivorCount: countJson(path.join(dir, 'survivors.json')),

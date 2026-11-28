@@ -278,6 +278,7 @@ export async function POST(req: Request) {
     : useSystemd
     ? spawn('systemd-run', [
         '--user', '--quiet', '--collect', '--unit', `cachorro-hunt-${id}`,
+        '--property', 'MemoryMax=4G', '--property', 'CPUQuota=200%', '--property', 'TasksMax=512',
         '--setenv', `HOME=${process.env.HOME || os.homedir()}`,
         '--setenv', `PATH=${process.env.PATH}`,
         '--setenv', `CACHORRO_ROOT=${runnerCwd}`,

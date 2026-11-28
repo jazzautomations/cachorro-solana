@@ -1,4 +1,11 @@
+<p align="center">
+  <img src="docs/brand/banner.jpg" alt="CACHORRO — the defensive red team for Solana" width="100%" />
+</p>
+
 # CACHORRO — proof, not opinion.
+
+**[▶ Watch the demo (3 min)](https://www.youtube.com/watch?v=lfCXZ2FMipo)** · **[Live product](https://cachorro.jazzautomations.com.br)** · **[Proof tour for judges](https://cachorro.jazzautomations.com.br/proof)** · **[Verify a receipt](https://cachorro.jazzautomations.com.br/api/verify?sha=86d7ba5abc03289a1fa6891659375c3a0a2e3cdf440b28f9d6330ede7f872782)** · **[API docs](https://cachorro.jazzautomations.com.br/docs)**
+
 
 [![hunted by the pack](https://cachorro.jazzautomations.com.br/badge/run_1791665468_3c52bb.svg)](https://cachorro.jazzautomations.com.br/report/run_1791665468_3c52bb)
 

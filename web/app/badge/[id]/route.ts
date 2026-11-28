@@ -1,4 +1,4 @@
-import { readReport, isValidId } from '@/lib/cachorro'
+import { readReport, isValidId, proofStats } from '@/lib/cachorro'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -14,10 +14,15 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 
   const done = data?.status === 'done'
   const survivors = data?.survivorCount ?? 0
+  const proof = valid ? proofStats(id) : { verde: 0, vermelho: 0, naoRodou: 0 }
   const label = done
-    ? survivors > 0 ? `${survivors} proven finding${survivors === 1 ? '' : 's'} · PoC verified` : 'clean hunt · no survivors'
+    ? proof.verde > 0
+      ? `${proof.verde} finding${proof.verde === 1 ? '' : 's'} reproduced locally`
+      : survivors > 0
+        ? `${survivors} survivor${survivors === 1 ? '' : 's'} · not reproduced`
+        : 'clean hunt · no survivors'
     : data?.status === 'running' ? 'hunt in progress' : 'hunt failed'
-  const color = done ? (survivors > 0 ? '#00ff41' : '#00d4ff') : '#888'
+  const color = done ? (proof.verde > 0 ? '#00ff41' : survivors > 0 ? '#ffd32a' : '#00d4ff') : '#888'
   const sev = (data?.findings ?? []).reduce((m: Record<string, number>, f: { severity?: string }) => {
     const s = (f.severity || '').toLowerCase()
     if (s) m[s] = (m[s] || 0) + 1

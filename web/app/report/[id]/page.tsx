@@ -3,7 +3,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import Navbar from '@/components/Navbar'
 import { Markdown } from '@/lib/markdown'
-import { readReport, isValidId, runDir, readStatus, isSealedView, sealedReportMd } from '@/lib/cachorro'
+import { readReport, isValidId, runDir, readStatus, isSealedView, sealedReportMd, proofStats } from '@/lib/cachorro'
 import { cookies } from 'next/headers'
 import { getClaim } from '@/lib/claims'
 
@@ -120,7 +120,9 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
   // the receipt binds to the REAL report sha — even when the page is sealed
   const sha = rawMd ? crypto.createHash('sha256').update(rawMd).digest('hex') : null
   const receipt = sha ? findReceipt(sha) : null
-  const parsed = md ? parseReport(md) : null
+  const parsedBase = md ? parseReport(md) : null
+  const proof = proofStats(id)
+  const parsed = parsedBase ? { ...parsedBase, verde: proof.verde, vermelho: proof.vermelho } : null
   const anchored = !!receipt?.signature
   const programId = md ? extractProgramId(md) : null
   const claim = programId ? getClaim(programId) : null

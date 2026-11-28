@@ -3,10 +3,9 @@ import Navbar from '@/components/Navbar'
 import ScanInput from '@/components/ScanInput'
 import RecentHunts from '@/components/RecentHunts'
 import LiveFeedPreview from '@/components/LiveFeedPreview'
-import { listRuns, readStatus } from '@/lib/cachorro'
+import { listRuns, readStatus, proofStats } from '@/lib/cachorro'
 import fs from 'node:fs'
 import path from 'node:path'
-import { runDir } from '@/lib/cachorro'
 
 export const dynamic = 'force-dynamic'
 
@@ -50,11 +49,9 @@ function scoreboard() {
   for (const r of listRuns(50)) {
     const st = readStatus(r.id)
     if (!st?.reportFile) continue
-    try {
-      const md = fs.readFileSync(path.join(runDir(r.id), st.reportFile), 'utf8')
-      verde += (md.match(/VERDE/g) || []).length
-      vermelho += (md.match(/VERMELHO/g) || []).length
-    } catch { /* missing file */ }
+    const proof = proofStats(r.id)
+    verde += proof.verde
+    vermelho += proof.vermelho
   }
   return { verde, vermelho }
 }
@@ -78,7 +75,7 @@ export default function Home() {
               ▶ THE PACK IS AWAKE — AGENTS ARE ALREADY HUNTING YOU
             </div>
             <div className="text-[11.5px] sm:text-[10.5px] font-mono text-gray-600">
-              COLOSSEUM · CRYPTO WORLD'S FAIR '26
+              OPEN SOURCE · SOLANA SECURITY
             </div>
           </div>
 
@@ -290,7 +287,7 @@ export default function Home() {
             <a href="/privacy" className="text-gray-500 hover:text-neon-cyan transition-colors">privacy &amp; AI</a>
             <a href="/.well-known/security.txt" className="text-gray-500 hover:text-neon-cyan transition-colors">security.txt</a>
             <a href={process.env.CACHORRO_CONTACT_URL || '/pricing'} className="text-neon-yellow hover:text-neon-green transition-colors">TALK TO THE PACK ▸</a>
-            <span>born at Colosseum Crypto World&apos;s Fair · multi-track</span>
+            <span>open-source Solana security research</span>
           </span>
         </div>
         <div className="max-w-6xl mx-auto mt-4 text-[11.5px] font-mono text-gray-600 leading-relaxed">

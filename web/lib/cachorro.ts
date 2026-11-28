@@ -271,6 +271,38 @@ export function readReport(id: string, opts: { unmasked?: boolean } = {}): ScanR
   }
 }
 
+
+export function proofStats(id: string): { verde: number; vermelho: number; naoRodou: number } {
+  const zero = { verde: 0, vermelho: 0, naoRodou: 0 }
+  try {
+    const dir = runDir(id)
+    const reviewPath = path.join(dir, 'poc_review_report.md')
+    if (fs.existsSync(reviewPath)) {
+      const rows = fs.readFileSync(reviewPath, 'utf8').split('\n')
+        .filter((l) => l.trim().startsWith('|') && !l.includes('---'))
+      const stats = {
+        verde: rows.filter((l) => l.includes('RODOU_E_PROVOU')).length,
+        vermelho: rows.filter((l) => l.includes('VERMELHO')).length,
+        naoRodou: rows.filter((l) => l.includes('NAO_RODOU')).length,
+      }
+      if (stats.verde || stats.vermelho || stats.naoRodou) return stats
+    }
+
+    const st = readStatus(id)
+    if (!st?.reportFile) return zero
+    const mdPath = path.join(dir, st.reportFile)
+    if (!fs.existsSync(mdPath)) return zero
+    const md = fs.readFileSync(mdPath, 'utf8')
+    return {
+      verde: (md.match(/\bRODOU_E_PROVOU\b/g) || []).length,
+      vermelho: (md.match(/\bVERMELHO\b/g) || []).length,
+      naoRodou: (md.match(/\bNAO_RODOU\b/g) || []).length,
+    }
+  } catch {
+    return zero
+  }
+}
+
 // ── sealed view ──────────────────────────────────────────────────────────────
 // A hunt's payload (files, PoC, exploit path) stays sealed for the public until
 // the owner proves control. Sites have no claim path → always sealed. Private

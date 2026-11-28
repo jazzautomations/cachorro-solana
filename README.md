@@ -4,7 +4,7 @@
 
 The pack hunts its own repository — the [self-audit report](https://cachorro.jazzautomations.com.br/report/run_1791665468_3c52bb) is public. It detects the deliberately seeded missing-signer vault bug, labels it as intentional test material, and declines to inflate it as a bounty finding. Every third-party target's report stays **sealed** until its owner proves control.
 
-**The audit your users can verify.** Point the pack at an authorized Anchor repository or deployed program ID: it fans out like a bug bounty, proposes vulnerability hypotheses, adversarially rejects weak ones, and attempts to prove survivors with executable PoCs on local validators or forks. Proof state is explicit: reproduced, refuted, or not run.
+**The defensive red team that hunts first.** Hostile AI agents will scan deployed Solana programs whether defenders like it or not. Point the pack at an authorized Anchor repository or deployed program ID: it fans out like a bug bounty, proposes vulnerability hypotheses, adversarially rejects weak ones, and attempts to prove survivors with executable PoCs on local validators or forks. Proof state is explicit: reproduced, refuted, or not run.
 
 In the full internal hunt [`run_1789568330_9453f2`](https://cachorro.jazzautomations.com.br/report/run_1789568330_9453f2) against `onre-finance/onre-sol`, 9 candidates became 7 tested survivors: 6 low-severity findings were reproduced locally, 1 was refuted, 2 were duplicate/known, and 4 were assessed as novel after dup-checking six public audit reports. The public certificate stays sealed because responsible disclosure matters more than marketing.
 
@@ -55,6 +55,10 @@ Operators issue keys by hand with `web/scripts/mint-key.mjs` (`mint --plan partn
 ## Pipeline
 
 `scripts/run-job-devin.sh` → fetch → static (cargo-audit, clippy, grep lints, semgrep) → research → analyze (cluster fan-out) → devil (adversarial adjudication) → poc (surfpool/litesvm/test-validator) → review → report → **jev judge → self-audit → anchor**. Every stage streams to `cachorro-out/runs/<id>/events.jsonl`; `status.json` carries the machine-readable truth.
+
+## Proof tour
+
+The fastest judge path is [`/proof`](https://cachorro.jazzautomations.com.br/proof): red-team-first narrative, honest self-audit, sealed real hunt, live on-chain verification, and the containment boundary.
 
 ## Honesty contract
 

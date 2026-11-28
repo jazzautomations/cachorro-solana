@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: '%s | CACHORRO',
   },
   description:
-    'The audit your users can verify. An agentic security service for Solana/Anchor programs — every finding ships an executable PoC proven on a local validator, anchored on-chain. Proof, not opinion.',
+    'A defensive red-team engine for Solana/Anchor programs. It hunts before hostile AI agents do, proves findings on local validators, seals exploit details, and anchors receipts on-chain. Proof, not opinion.',
   keywords: ['solana audit', 'anchor security', 'program audit', 'rust security', 'proof of concept', 'bug bounty'],
   icons: { icon: '/favicon.svg' },
 }

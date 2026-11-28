@@ -85,7 +85,7 @@ export default function Home() {
           </h1>
 
           <p className="text-[12px] sm:text-base text-gray-300 mb-2 max-w-xl leading-relaxed">
-            Paste your code. A pack of AI agents tries to break it.
+            Paste your code. A defensive red-team pack tries to break it before hostile AI agents do.
           </p>
           <p className="text-[11.5px] sm:text-sm text-gray-400 mb-8 max-w-xl leading-relaxed">
             When they find a bug, they prove it by running the attack on a private copy.

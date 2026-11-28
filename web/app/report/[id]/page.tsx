@@ -25,11 +25,15 @@ export const dynamic = 'force-dynamic'
 function findReceipt(sha: string) {
   const dir = path.join(process.env.CACHORRO_ROOT || path.resolve(process.cwd(), '..'), 'attest', 'receipts')
   try {
+    let pending = null
     for (const f of fs.readdirSync(dir)) {
       if (!f.endsWith('.json')) continue
       const r = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
-      if (r.report_sha256 === sha) return r
+      if (r.report_sha256 !== sha) continue
+      if (r.signature) return r
+      pending ??= r
     }
+    return pending
   } catch { /* no receipts dir */ }
   return null
 }

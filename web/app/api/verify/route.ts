@@ -94,7 +94,7 @@ export async function GET(req: Request) {
       const r = receipts.find((x) => x.attestation_sha256 === hash)
       return NextResponse.json({
         found: true, onchain: true, slot: tx.slot, signature: sig,
-        receipt: r ?? null,
+        receipt: r ? { ...r, memo: r.memo ?? `cachorro:v1:${r.attestation_sha256}` } : null,
         recomputed: r ? canonSha({
           schema: r.schema, report_sha256: r.report_sha256, audited_commit: r.audited_commit,
           verified_build_digest: r.verified_build_digest, journal_head: r.journal_head,
@@ -130,5 +130,6 @@ export async function GET(req: Request) {
     }
   }
 
-  return NextResponse.json({ found: true, recomputed, onchain, receipt: r })
+  const receipt = { ...r, memo: r.memo ?? `cachorro:v1:${r.attestation_sha256}` }
+  return NextResponse.json({ found: true, recomputed, onchain, receipt })
 }
